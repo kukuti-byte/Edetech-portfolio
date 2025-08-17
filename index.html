@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduTech - Learning Made Simple</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">EduTech</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Empowering Education with Technology</h1>
+      <p>Modern learning solutions to make education simple, accessible, and impactful.</p>
+      <a href="#services" class="btn">Explore Services</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <h2>About Us</h2>
+    <p>
+      At <strong>EduTech</strong>, we believe education should be engaging and accessible to everyone. 
+      Our solutions are designed to help schools, teachers, and students thrive in the digital era.
+    </p>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <h2>Our Services</h2>
+    <div class="service-cards">
+      <div class="card">
+        <h3>Online Learning</h3>
+        <p>Interactive courses accessible anywhere, anytime.</p>
+      </div>
+      <div class="card">
+        <h3>Virtual Classrooms</h3>
+        <p>Seamless video and collaboration tools for educators.</p>
+      </div>
+      <div class="card">
+        <h3>Student Analytics</h3>
+        <p>Track progress and improve learning outcomes with smart insights.</p>
+      </div>
+      <div class="card">
+        <h3>Custom Solutions</h3>
+        <p>Tailored platforms to meet the needs of your institution.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <form action="https://formspree.io/f/xpwlnaya" method="POST" class="contact-form">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+
+    <!-- Success Message -->
+    <p id="form-message" style="display:none; color:green; margin-top:10px;">
+      ✅ Your message has been sent successfully!
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 EduTech. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <!-- Form Success Script -->
+  <script>
+    const form = document.querySelector(".contact-form");
+    const message = document.getElementById("form-message");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (response.ok) {
+        message.style.display = "block";
+        form.reset();
+      } else {
+        message.style.display = "block";
+        message.style.color = "red";
+        message.textContent = "❌ Oops! Something went wrong. Please try again.";
+      }
+    });
+  </script>
+</body>
+</html>
